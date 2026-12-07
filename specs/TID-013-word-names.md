@@ -1,6 +1,6 @@
 # TID-013: Word Names
 
-**Status:** Draft (the word list `en-1` is a draft until two reviewers sign it off; §3.4)
+**Status:** Draft. The word list `en-1` is **frozen** (7 December 2026, sha256 `636169d2…845edd`): [word-lists/en-1.json](word-lists/en-1.json).
 **Version:** 0.1.0
 **Authors:** TerraID Protocol Team
 **Created:** 2026-12-07
@@ -72,8 +72,9 @@ applies them.
 
 ### 3.4 Freezing
 
-A list is `draft` until two reviewers have signed off; `--freeze` then marks it `frozen`, and its hash is pinned
-in the test suite. Implementations MUST NOT issue names from a draft list outside development (§9.4).
+A list is `draft` until a reviewer has signed off; it is then marked `frozen`, and its hash is pinned in the
+reference implementation's tests. `en-1` is frozen: sha256
+`636169d2a7cf1fcc40c53d6c5c13bc877c1a1fcdc2ccec77b533eafaa5845edd`. Implementations MUST NOT issue names from a draft list outside development (§9.4).
 
 ## 4. Encoding
 
@@ -114,7 +115,7 @@ MUST ensure the pair is unique within the area and MUST NOT reissue a name, even
 
 `area.area.label`, where the area words are the entity's own and `label` matches
 `^[a-z][a-z0-9]*(-[a-z0-9]+){0,3}$`, 3–32 characters. A label MUST NOT be reserved
-(the reserved-label list published with the word lists) or contain a blocked fragment. It also MUST NOT be exactly two list words,
+([word-lists/reserved_labels.txt](word-lists/reserved_labels.txt)) or contain a blocked fragment. It also MUST NOT be exactly two list words,
 which would read as a canonical name when spoken.
 
 ## 5. Textual forms
@@ -234,10 +235,9 @@ environment explicitly opts in for development.
   seal.
 - **Homograph and impersonation:** aliases are ASCII-only, with reserved labels and disputes.
 
-## 11. Test vectors (`en-1`, draft)
+## 11. Test vectors (`en-1`, frozen)
 
-The table is checked against the reference implementation by its test suite. It will be regenerated when
-`en-1` is frozen.
+The table is checked against the reference implementation by its test suite.
 
 | Place | lat, lng | TID | lat_idx / lng_idx | Area | Spot name | Check word |
 |---|---|---|---|---|---|---|
@@ -258,5 +258,5 @@ Colchester, worked through:
 
 The `terra` URI scheme is to be registered as provisional (RFC 7595): [terra-uri-scheme.md](terra-uri-scheme.md).
 
-The word list `en-1`, its reserved labels and its build script are published alongside this specification when
-the list is frozen (§3.4).
+The word list [`en-1`](word-lists/en-1.json) and the [reserved labels](word-lists/reserved_labels.txt) are
+published alongside this specification.

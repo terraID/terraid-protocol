@@ -264,3 +264,13 @@ Apache 2.0
 ---
 
 Built by [Emeka Kalu-Uma](https://kalu.me)
+
+---
+
+## Specifications
+
+| Spec | |
+|---|---|
+| [TID-001: Identity](specs/TID-001-identity.md) | The TerraID URI (`terra://tid/…`), the TID cell, DID binding, lifecycle |
+| [TID-013: Word Names](specs/TID-013-word-names.md) | Speakable four-word names for places and registered entities (`terra://name/…`, DNS under `n.terraid.org`) |
+| [The `terra` URI scheme](specs/terra-uri-scheme.md) | The IANA provisional registration |

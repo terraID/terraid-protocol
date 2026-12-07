@@ -1,0 +1,9 @@
+# Labels (and label words) no alias may use (ADR-TT-105 §11). Public bodies, emergency services, finance and
+# authority words that could mislead, our own names, and generic words that would make an alias look official.
+# One or more per line; '#' starts a comment. Adding a word here never touches a name already issued.
+police nhs council gov government hmrc hmlr dvla parliament court courts tribunal official officials authority
+emergency ambulance fire rescue coastguard hospital doctor gp pharmacy surgery clinic
+bank banking payments payment pay invoice tax refund benefits pension insurance
+landlord landlords lettings agency agent agents admin administrator support helpdesk help service services
+terraid terratecton terra tecton terrafy maiven
+verified verify secure security login password account accounts test example null none undefined root

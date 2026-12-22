@@ -1,10 +1,6 @@
-# The `terra` URI scheme (IANA provisional registration)
+# The `terraid` URI scheme (IANA provisional registration)
 
-A provisional registration under RFC 7595 §7 (template §7.4). Submit by email to `iana@iana.org` (or the form at
-<https://www.iana.org/form/uri-scheme>), after the TerraID team has checked the contact and change controller below.
-Provisional registration needs no expert review beyond a check that the template is complete. It reserves the
-name so no one else uses `terra:` differently. It does not make `terra://` links clickable; that is each
-application's registration with its operating system.
+A provisional registration under RFC 7595 §7 (template §7.4).
 
 ---
 
@@ -20,14 +16,14 @@ mobile platforms.
 **Syntax:**
 
 ```
-terra-uri   = "terra://" namespace "/" path
+terra-uri   = "terraid://" namespace "/" path
 namespace   = "tid" / "name" / 1*( ALPHA / DIGIT / "-" )
 ; terra://tid/{12 lower-case hex digits}[/{entity-type}/{identifier}]   TID-001
 ; terra://name/{word}.{word}.{word}.{word}  or  .../{word}.{word}.{label}   TID-013
 ```
 
-**Semantics:** `terra://tid/…` identifies a 3 m cell on the Earth's surface, or a specific entity registered
-at that cell. `terra://name/…` identifies the same by a speakable word name. Both resolve, through the TerraID
+**Semantics:** `terraid://tid/…` identifies a 3 m cell on the Earth's surface, or a specific entity registered
+at that cell. `terraid://name/…` identifies the same by a speakable word name. Both resolve, through the TerraID
 resolver or DNS (`n.terraid.org` for names), to a DID document (`did:terra:…`) carrying the entity's keys,
 controllers and services.
 
@@ -39,7 +35,7 @@ Identifiers are restricted to `[A-Za-z0-9._:-]`; no percent-encoding is needed f
 **Security considerations:** A `terra` URI is an identifier, not a credential: resolving one gives public
 registry data only. Word names follow TID-013 §10. They aren't given to people, vehicles or devices, so a name
 never points at a home, and the registry and DNS don't allow names to be listed in bulk. Applications that
-handle `terra://` links MUST treat them as untrusted input and resolve them only through TerraID resolvers.
+handle `terraid://` links MUST treat them as untrusted input and resolve them only through TerraID resolvers.
 
 **Contact:** TerraID Protocol Team, emeka@terraid.org
 
